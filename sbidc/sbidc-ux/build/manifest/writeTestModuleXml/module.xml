@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="sbidc-uxTest" bajaVersion="0" vendor="ked" vendorVersion="1.0" description="Tests for module sbidc-ux" preferredSymbol="sbidc" nre="true" autoload="true" installable="true" buildMillis="%%BUILD_MILLIS%%" buildHost="LAPTOP-27QBT9P6" moduleName="sbidcTest" runtimeProfile="ux">
+ <dependencies>
+  <dependency name="alarm-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="baja" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="box-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="bql-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="control-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="driver-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="history-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="js-ux" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="tagdictionary-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="web-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="sbidc-ux" vendor="ked" vendorVersion="1.0"/>
+ </dependencies>
+ <dirs/>
+ <installation/>
+</module>

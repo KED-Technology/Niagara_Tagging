@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <option name="niagara.module.root" value="C:\Niagara4.15_Modules\sbidc\sbidc\sbidc-rt" />
+        <option name="niagara.test.roots" value="srcTest=java" />
+        <processorPath useClasspath="false">
+          <entry name="$PROJECT_DIR$/../../Niagara/Niagara-4.15.1.16/bin/ext/nre.jar" />
+        </processorPath>
+        <module name="sbidc.sbidc-rt.moduleTest" />
+        <module name="sbidc.sbidc-rt.main" />
+      </profile>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <option name="niagara.module.root" value="C:\Niagara4.15_Modules\sbidc\sbidc\sbidc-ux" />
+        <option name="niagara.test.roots" value="srcTest=java" />
+        <processorPath useClasspath="false">
+          <entry name="$PROJECT_DIR$/../../Niagara/Niagara-4.15.1.16/bin/ext/nre.jar" />
+        </processorPath>
+        <module name="sbidc.sbidc-ux.moduleTest" />
+        <module name="sbidc.sbidc-ux.main" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="1.8" />
+  </component>
+</project>

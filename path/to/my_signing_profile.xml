@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+<comment>Code Signing Properties</comment>
+<entry key="niagara.signing.storepass">4rmfkmm72smvbrc2j1k</entry>
+<entry key="niagara.signing.validity">365</entry>
+<entry key="niagara.signing.keyalg">RSA</entry>
+<entry key="niagara.signing.dname">C=IN,ST=Maharashtra,L=Pune,O=Ked Technology,OU=For Development Purposes Only Do Not Distribute,CN=Ked</entry>
+<entry key="niagara.signing.keypass.kedsbidc">181vnu2qs3mt92g3mq5l</entry>
+<entry key="niagara.signing.profileType">com.tridium.gradle.plugins.signing.profile.RestrictedSigningProfile</entry>
+<entry key="niagara.signing.storetype">JCEKS</entry>
+<entry key="niagara.signing.refresh">183</entry>
+<entry key="niagara.signing.keysize">3072</entry>
+
+    <!--  The lines below will enable timestamping -->
+    <entry key="niagara.signing.standardtsa">
+        http://timestamp.digicert.com
+    </entry>
+</properties>

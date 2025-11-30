@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="alarm-rt">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../../Niagara/Niagara-4.15.1.16/modules/alarm-rt.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

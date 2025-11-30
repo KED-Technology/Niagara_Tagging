@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="sbidc-ux" bajaVersion="0" vendor="ked" vendorVersion="1.0" description="Rack Monitoring System" preferredSymbol="sbidc" nre="true" autoload="true" installable="true" buildMillis="%%BUILD_MILLIS%%" buildHost="LAPTOP-27QBT9P6" moduleName="sbidc" runtimeProfile="ux">
+ <dependencies>
+  <dependency name="alarm-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="baja" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="box-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="bql-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="control-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="driver-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="history-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="js-ux" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="tagdictionary-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="web-rt" vendor="Tridium" vendorVersion="4.15"/>
+ </dependencies>
+ <dirs/>
+ <installation/>
+ <types>
+  <type class="com.ked.sbidc.BSbidcWidget" name="SbidcWidget"/>
+ </types>
+</module>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app>
+    <servlet>
+        <servlet-name>tagDataServlet</servlet-name>
+        <servlet-class>com.ked.sbidc.tagging.TagDataServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>tagDataServlet</servlet-name>
+        <url-pattern>/api/tagdata/*</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>niagaraTagsHtmlServlet</servlet-name>
+        <servlet-class>com.ked.sbidc.tagging.NiagaraTagsHtmlServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>niagaraTagsHtmlServlet</servlet-name>  <!-- Fixed: was tagDataServlet -->
+        <url-pattern>/api/NiagaraTagsHtmlServlet/*</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>niagaraRobustPointsTagsServlet</servlet-name>
+        <servlet-class>com.ked.sbidc.tagging.NiagaraRobustPointsTagsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>niagaraRobustPointsTagsServlet</servlet-name>  <!-- Fixed: was tagDataServlet -->
+        <url-pattern>/api/NiagaraRobustPointsTagsServlet/*</url-pattern>
+    </servlet-mapping>
+</web-app>

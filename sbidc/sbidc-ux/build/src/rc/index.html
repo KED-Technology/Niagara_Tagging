@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Center Points Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+
+        .header h1 i {
+            color: #3498db;
+            margin-right: 0.5rem;
+        }
+
+        .controls {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #219a52;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            display: block;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .point-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .point-value.temperature {
+            color: #e74c3c;
+        }
+
+        .point-value.power {
+            color: #f39c12;
+        }
+
+        .tag-badge {
+            display: inline-block;
+            background: #e8f4fd;
+            color: #3498db;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin: 0.1rem;
+            border: 1px solid #3498db33;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+
+        .loading i {
+            margin-right: 0.5rem;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-left: 4px solid #3498db;
+            z-index: 1000;
+        }
+
+        .notification.success {
+            border-left-color: #27ae60;
+        }
+
+        .notification.error {
+            border-left-color: #e74c3c;
+        }
+
+        .notification.warning {
+            border-left-color: #f39c12;
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header class="header">
+        <h1><i class="fas fa-server"></i> Data Center Points Monitor</h1>
+        <div class="header-stats">
+            <div class="stat-item">
+                <span class="stat-value" id="totalPoints">0</span>
+                <span class="stat-label">Total Points</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Controls -->
+    <section class="controls">
+        <button id="refreshData" class="btn btn-primary">
+            <i class="fas fa-sync-alt"></i> Refresh Data
+        </button>
+        <button id="addSampleData" class="btn btn-success">
+            <i class="fas fa-plus"></i> Add Sample Data
+        </button>
+        <div style="flex: 1;"></div>
+        <input type="text" id="searchInput" placeholder="Search points..." style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 6px; min-width: 250px;">
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-card">
+            <span class="stat-value" id="tempPoints">0</span>
+            <span class="stat-label">Temperature Points</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="powerPoints">0</span>
+            <span class="stat-label">Power Points</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="uniqueRacks">0</span>
+            <span class="stat-label">Unique Racks</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-value" id="lastUpdate">-</span>
+            <span class="stat-label">Last Update</span>
+        </div>
+    </section>
+
+    <!-- Main Table -->
+    <section class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>Point Name</th>
+                <th>Value</th>
+                <th>Extracted Tags</th>
+                <th>Floor</th>
+                <th>Hall</th>
+                <th>Rack ID</th>
+                <th>Type</th>
+                <th>Timestamp</th>
+            </tr>
+            </thead>
+            <tbody id="dataTableBody">
+            <tr>
+                <td colspan="8" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Finding servlet and loading data...
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<!-- Notification Container -->
+<div id="notificationContainer"></div>
+
+<script>
+    // Simple API Client with URL testing
+    class ApiClient {
+        constructor() {
+            this.baseUrl = null;
+            this.initialized = false;
+            this.initializeClient();
+        }
+
+        async initializeClient() {
+            try {
+                this.baseUrl = await this.findWorkingUrl();
+                console.log('✅ Using servlet URL:', this.baseUrl);
+                this.initialized = true;
+            } catch (error) {
+                console.error('❌ Failed to initialize API client:', error);
+                this.showErrorNotification('Failed to find servlet. Please check server configuration.');
+            }
+        }
+
+        async findWorkingUrl() {
+            const testUrls = [
+                '/station/sbidc/api/tagdata',
+                '/module/sbidc/api/tagdata',
+                '/sbidc/api/tagdata',
+                '/station/sbidc/TagDataServlet',
+                '/module/sbidc/TagDataServlet'
+            ];
+
+            console.log('🔍 Testing servlet URLs...');
+
+            for (const url of testUrls) {
+                try {
+                    console.log(`Testing: ${url}?action=getData`);
+                    const response = await fetch(url + '?action=getData', {
+                        method: 'GET',
+                        headers: { 'Content-Type': 'application/json' }
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data && data.success !== undefined) {
+                            console.log(`✅ Found working URL: ${url}`);
+                            return url;
+                        }
+                    }
+                } catch (error) {
+                    console.log(`❌ ${url}: ${error.message}`);
+                    // Continue to next URL
+                }
+            }
+
+            // If no URL works, show error and use fallback
+            console.warn('❌ No working URL found, using fallback');
+            this.showErrorNotification('Servlet not found at common URLs. Using fallback.');
+            return '/station/sbidc/api/tagdata';
+        }
+
+        async request(endpoint, options = {}) {
+            if (!this.initialized) {
+                await this.initializeClient();
+            }
+
+            const url = this.baseUrl + endpoint;
+            console.log('📡 API Request to:', url);
+
+            try {
+                const response = await fetch(url, {
+                    credentials: 'same-origin',
+                    ...options
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                return await response.json();
+            } catch (error) {
+                console.error('❌ API request failed:', error);
+                this.showErrorNotification(`API Error: ${error.message}`);
+                throw error;
+            }
+        }
+
+        showErrorNotification(message) {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification error';
+            notification.innerHTML = `
+                <i class="fas fa-exclamation-circle"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(notification);
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        showWarningNotification(message) {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = 'notification warning';
+            notification.innerHTML = `
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>${message}</span>
+            `;
+            container.appendChild(notification);
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        async getAllData() {
+            return this.request('?action=getData');
+        }
+
+        async getDashboardData() {
+            return this.request('?action=getDashboardData');
+        }
+
+        async getDataByTags(filters = {}) {
+            const params = new URLSearchParams();
+            params.append('action', 'getByTags');
+            Object.keys(filters).forEach(key => {
+                if (filters[key]) params.append(key, filters[key]);
+            });
+            return this.request('?' + params.toString());
+        }
+
+        async saveData(pointName, value) {
+            const data = {
+                action: 'save',
+                pointName: pointName,
+                value: value
+            };
+            return this.request('', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+        }
+
+        async batchSave(points) {
+            const data = {
+                action: 'batchSave',
+                points: points
+            };
+            return this.request('', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+        }
+    }
+
+    // Dashboard App
+    class DashboardApp {
+        constructor() {
+            this.apiClient = new ApiClient();
+            this.currentData = [];
+            this.filteredData = [];
+            this.isLoading = false;
+
+            // Wait a bit for API client to initialize, then start the app
+            setTimeout(() => this.initializeApp(), 500);
+        }
+
+        initializeApp() {
+            this.bindEvents();
+            this.loadInitialData();
+        }
+
+        bindEvents() {
+            document.getElementById('refreshData').addEventListener('click', () => this.refreshData());
+            document.getElementById('addSampleData').addEventListener('click', () => this.addSampleData());
+            document.getElementById('searchInput').addEventListener('input', (e) => this.searchTable(e.target.value));
+        }
+
+        async loadInitialData() {
+            if (this.isLoading) return;
+
+            this.isLoading = true;
+            this.showLoading('Finding servlet and loading data...');
+
+            try {
+                // Wait for API client to be ready
+                if (!this.apiClient.initialized) {
+                    await this.apiClient.initializeClient();
+                }
+
+                const response = await this.apiClient.getAllData();
+
+                if (response.success) {
+                    this.currentData = response.data || [];
+                    this.filteredData = [...this.currentData];
+                    this.renderTable();
+                    this.updateStats();
+                    this.showNotification('Data loaded successfully', 'success');
+                } else {
+                    throw new Error(response.error || 'Failed to load data');
+                }
+            } catch (error) {
+                console.error('Error loading data:', error);
+                this.showNotification('Error loading data: ' + error.message, 'error');
+                this.renderErrorState();
+            } finally {
+                this.isLoading = false;
+                this.hideLoading();
+            }
+        }
+
+        renderTable() {
+            const tableBody = document.getElementById('dataTableBody');
+
+            if (this.filteredData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="loading">
+                            <i class="fas fa-info-circle"></i> No data found. Try adding sample data.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tableBody.innerHTML = this.filteredData.map(item => `
+                <tr>
+                    <td><strong>${this.escapeHtml(item.pointName)}</strong></td>
+                    <td>
+                        <span class="point-value ${item.dataType}">
+                            ${item.value} ${item.dataType === 'temperature' ? '°C' : 'kW'}
+                        </span>
+                    </td>
+                    <td>
+                        ${this.renderTags(item.tags)}
+                    </td>
+                    <td>${this.escapeHtml(item.tags?.floor || '-')}</td>
+                    <td>${this.escapeHtml(item.tags?.serverHall || '-')}</td>
+                    <td>${this.escapeHtml(item.tags?.rackId || '-')}</td>
+                    <td>${this.escapeHtml(item.dataType || '-')}</td>
+                    <td>${new Date(item.timestamp).toLocaleString()}</td>
+                </tr>
+            `).join('');
+        }
+
+        renderErrorState() {
+            const tableBody = document.getElementById('dataTableBody');
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="loading" style="color: #e74c3c;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Unable to connect to servlet. Please check:
+                        <ul style="text-align: left; margin: 10px 0; padding-left: 20px;">
+                            <li>Servlet is deployed and running</li>
+                            <li>Correct URL pattern in web.xml</li>
+                            <li>Station is running</li>
+                        </ul>
+                    </td>
+                </tr>
+            `;
+        }
+
+        escapeHtml(unsafe) {
+            if (unsafe === null || unsafe === undefined) return '-';
+            return unsafe.toString()
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        renderTags(tags) {
+            if (!tags) return '-';
+            return Object.entries(tags).map(([key, value]) =>
+                `<span class="tag-badge">${this.escapeHtml(key)}: ${this.escapeHtml(value)}</span>`
+            ).join('');
+        }
+
+        updateStats() {
+            document.getElementById('totalPoints').textContent = this.currentData.length;
+
+            const tempPoints = this.currentData.filter(item => item.dataType === 'temperature').length;
+            const powerPoints = this.currentData.filter(item => item.dataType === 'power').length;
+
+            document.getElementById('tempPoints').textContent = tempPoints;
+            document.getElementById('powerPoints').textContent = powerPoints;
+
+            const uniqueRacks = new Set();
+            this.currentData.forEach(item => {
+                if (item.tags?.rackId) uniqueRacks.add(item.tags.rackId);
+            });
+            document.getElementById('uniqueRacks').textContent = uniqueRacks.size;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+        }
+
+        searchTable(query) {
+            const searchTerm = query.toLowerCase();
+            this.filteredData = this.currentData.filter(item =>
+                item.pointName.toLowerCase().includes(searchTerm) ||
+                (item.tags?.floor && item.tags.floor.toLowerCase().includes(searchTerm)) ||
+                (item.tags?.serverHall && item.tags.serverHall.toLowerCase().includes(searchTerm)) ||
+                (item.tags?.rackId && item.tags.rackId.toLowerCase().includes(searchTerm))
+            );
+            this.renderTable();
+        }
+
+        async refreshData() {
+            await this.loadInitialData();
+        }
+
+        async addSampleData() {
+            const samplePoints = this.generateSampleData(20);
+            try {
+                const result = await this.apiClient.batchSave(samplePoints);
+                if (result.success) {
+                    this.showNotification(`Added ${result.savedPoints.length} sample points`, 'success');
+                    await this.refreshData();
+                } else {
+                    throw new Error(result.error || 'Failed to add sample data');
+                }
+            } catch (error) {
+                this.showNotification('Error adding sample data: ' + error.message, 'error');
+            }
+        }
+
+        generateSampleData(count) {
+            const points = [];
+            const floors = ['1', '2', '3'];
+            const halls = ['A', 'B', 'C'];
+
+            for (let i = 0; i < count; i++) {
+                const floor = floors[Math.floor(Math.random() * floors.length)];
+                const hall = halls[Math.floor(Math.random() * halls.length)];
+                const rack = 'R' + String(Math.floor(Math.random() * 100) + 1).padStart(3, '0');
+
+                if (Math.random() > 0.5) {
+                    // Temperature point
+                    const tempLevels = ['high', 'mid', 'low'];
+                    const level = tempLevels[Math.floor(Math.random() * tempLevels.length)];
+                    points.push({
+                        pointName: `floor${floor}_hall${hall}_rack${rack}_temp_${level}`,
+                        value: parseFloat((Math.random() * 30 + 15).toFixed(1))
+                    });
+                } else {
+                    // Power point
+                    points.push({
+                        pointName: `floor${floor}_hall${hall}_rack${rack}_power_source1_phase3_rkw`,
+                        value: parseFloat((Math.random() * 100 + 10).toFixed(2))
+                    });
+                }
+            }
+            return points;
+        }
+
+        showLoading(message = 'Loading...') {
+            const tableBody = document.getElementById('dataTableBody');
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="8" class="loading">
+                        <i class="fas fa-spinner fa-spin"></i> ${message}
+                    </td>
+                </tr>
+            `;
+        }
+
+        hideLoading() {
+            // Loading state is handled by renderTable
+        }
+
+        showNotification(message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${this.getNotificationIcon(type)}"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(notification);
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        getNotificationIcon(type) {
+            const icons = {
+                success: 'check-circle',
+                error: 'exclamation-circle',
+                info: 'info-circle',
+                warning: 'exclamation-triangle'
+            };
+            return icons[type] || 'info-circle';
+        }
+    }
+
+    // Initialize dashboard when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+        window.dashboardApp = new DashboardApp();
+    });
+</script>
+</body>
+</html>

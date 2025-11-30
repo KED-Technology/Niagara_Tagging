@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="sbidc-rt" bajaVersion="0" vendor="ked" vendorVersion="1.0" description="Rack Monitoring Dashboard" preferredSymbol="sbidc" nre="true" autoload="true" installable="true" buildMillis="%%BUILD_MILLIS%%" buildHost="LAPTOP-27QBT9P6" moduleName="sbidc" runtimeProfile="rt">
+ <dependencies>
+  <dependency name="baja" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="box-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="bql-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="control-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="history-rt" vendor="Tridium" vendorVersion="4.15"/>
+  <dependency name="web-rt" vendor="Tridium" vendorVersion="4.15"/>
+ </dependencies>
+ <dirs/>
+ <installation/>
+ <permissions>
+  <niagara-permission-groups type="all"/>
+  <niagara-permission-groups type="workbench"/>
+  <niagara-permission-groups type="station"/>
+ </permissions>
+ <moduleParts>
+  <modulePart name="sbidc-ux" runtimeProfile="ux"/>
+ </moduleParts>
+</module>

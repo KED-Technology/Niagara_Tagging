@@ -1,0 +1,4 @@
+<types>
+  <!--com.ked.sbidc-->
+  <type class="com.ked.sbidc.BSbidcWidget" name="SbidcWidget"/>
+</types>
