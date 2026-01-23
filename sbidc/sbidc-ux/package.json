@@ -24,7 +24,7 @@
     "eslint-plugin-react": "^7.20.0",
     "grunt": "~1.0.1",
     "grunt-contrib-less": "^2.0.0",
-    "grunt-niagara": "^2.1.0",
+    "grunt-niagara": "^2.3.0",
     "grunt-requirejs": "^0.4.2"
   },
   "keywords": []
